@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>For You 💗</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #fff0f5;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* ซองจดหมาย */
+#envelope {
+  width: 200px;
+  height: 120px;
+  background: pink;
+  margin: 150px auto;
+  border-radius: 10px;
+  cursor: pointer;
+  position: relative;
+}
+
+#envelope:after {
+  content: "💌 กดเปิดจดหมาย";
+  position: absolute;
+  width: 100%;
+  top: 40%;
+  left: 0;
+}
+
+/* เนื้อหา */
+#content {
+  display: none;
+  padding: 20px;
+}
+
+/* ไดโนเสาร์ */
+#dino {
+  font-size: 50px;
+  display: none;
+}
+
+/* ข้อความ */
+#message {
+  margin-top: 20px;
+  font-size: 18px;
+  opacity: 0;
+  transition: 1s;
+}
+
+/* หัวใจตก */
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 20px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+/* หัวใจลอย */
+.float {
+  position: absolute;
+  animation: floatUp 2s linear;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-100px);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="envelope" onclick="openLetter()"></div>
+
+<div id="content">
+  <div id="dino">🦖</div>
+
+  <h2 id="hello"></h2>
+
+  <div id="message">
+    กำลังลองเทสระบบโค้ดคับ ว่ามันโอเคมั้ย หวังว่ามันจะโอเคนะ
+    รบกวนตี๋ดูให้ด้วยหน่อยน้า ว่ามันโอเคมั้ยนะคะ
+  </div>
+
+  <br>
+  <button onclick="makeHeart()">กดแล้วมีหัวใจ 💖</button>
+</div>
+
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/r8EVmdyJp-M?autoplay=1&loop=1&playlist=r8EVmdyJp-M"
+frameborder="0" allow="autoplay"></iframe>
+
+<script>
+function openLetter() {
+  document.getElementById("envelope").style.display = "none";
+  document.getElementById("content").style.display = "block";
+
+  let dino = document.getElementById("dino");
+  let hello = document.getElementById("hello");
+
+  dino.style.display = "block";
+  hello.innerHTML = "Hello there 🫶";
+
+  document.getElementById("music").play();
+
+  setTimeout(() => {
+    dino.style.display = "none";
+    hello.innerHTML = "";
+    let msg = document.getElementById("message");
+    msg.style.opacity = 1;
+  }, 2000);
+
+  startRain();
+}
+
+function startRain() {
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+  }, 300);
+}
+
+function makeHeart() {
+  let heart = document.createElement("div");
+  heart.className = "float";
+  heart.innerHTML = "💖";
+  heart.style.left = "50%";
+  heart.style.top = "60%";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 2000);
+}
+</script>
+
+</body>
+</html>
